@@ -239,11 +239,13 @@ function openProjectSheet(p) {
 
   projectSheet.classList.add('open');
   projectSheet.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
 }
 
 function closeProjectSheet() {
   projectSheet.classList.remove('open');
   projectSheet.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
 }
 
 document.getElementById('closeSheet')?.addEventListener('click', closeProjectSheet);
@@ -261,7 +263,7 @@ const CMD_ITEMS = [
   { label: 'Jump to Technical Skills', hint: '#skills', action: () => (location.hash = '#skills') },
   { label: 'Jump to Contact', hint: '#contact', action: () => (location.hash = '#contact') },
   { label: 'Copy Email Address', hint: 'Action', action: () => navigator.clipboard.writeText('aliarshadkhan02@gmail.com').then(() => showToast('Email copied to clipboard')).catch(() => showToast('aliarshadkhan02@gmail.com')) },
-  { label: 'Open Resume (Google Drive)', hint: 'External', action: () => window.open('https://drive.google.com/file/d/YOUR_RESUME_FILE_ID/view?usp=sharing', '_blank', 'noopener') },
+  { label: 'Open Resume (PDF)', hint: 'New Tab', action: () => window.open('./assets/resume.pdf', '_blank', 'noopener') },
   { label: 'Toggle Dark / Light Mode', hint: 'Theme', action: () => themeToggle?.click() },
   { label: 'Open GitHub Profile', hint: 'External', action: () => window.open('https://github.com/Ali-Arshad-Khan', '_blank', 'noopener') },
   { label: 'Open ShiftWeb', hint: 'External', action: () => window.open('https://shiftweb.in', '_blank', 'noopener') }
@@ -293,11 +295,13 @@ function openCmd() {
   renderCmd();
   cmdPalette.classList.add('open');
   cmdPalette.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
   setTimeout(() => cmdInput.focus(), 50);
 }
 function closeCmd() {
   cmdPalette.classList.remove('open');
   cmdPalette.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
 }
 
 document.getElementById('cmdTrigger')?.addEventListener('click', openCmd);
