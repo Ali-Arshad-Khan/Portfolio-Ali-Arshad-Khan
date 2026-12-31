@@ -345,7 +345,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-// ---------- Contact Form (Direct to Email via FormSubmit) ----------
+// ---------- Contact Form (Netlify Forms + local mailto fallback) ----------
 document.getElementById('contactForm')?.addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target;
@@ -363,20 +363,24 @@ document.getElementById('contactForm')?.addEventListener('submit', async e => {
     submitBtn.textContent = 'Sending...';
   }
 
+  const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
   try {
-    const res = await fetch('https://formsubmit.co/ajax/aliarshadkhan02@gmail.com', {
+    if (isLocal) {
+      // Netlify Forms only run on Netlify's servers, so open mail app locally
+      const subject = encodeURIComponent(`New Portfolio Message from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+      window.location.href = `mailto:aliarshadkhan02@gmail.com?subject=${subject}&body=${body}`;
+      form.reset();
+      showToast('Opening your email app (Live Server mode)');
+      return;
+    }
+
+    const formData = new FormData(form);
+    const res = await fetch('/', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        message: msg,
-        _subject: `New Portfolio Message from ${name}`,
-        _template: 'table'
-      })
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formData).toString()
     });
 
     if (!res.ok) throw new Error('Failed to send');
