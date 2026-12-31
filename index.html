@@ -1,326 +1,715 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="./css/general.css">
-    <link rel="stylesheet" href="./css/header.css">
-    <link rel="stylesheet" href="./css/main.css">
-    <link rel="icon" href="./images/profileFav.jpg" type="image/icon type">
-    <title>Portfolio-Ali Arshad Khan</title> 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Arshad Khan — Full Stack Developer</title>
+  <meta name="description" content="Full stack developer (React, Next.js, Node) and co-founder of ShiftWeb. Ships production websites end to end from Figma design to deployment." />
+
+  <!-- Zero-flash Theme Initialization -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ak-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: '#233DFF',
+              dark: '#4D6BFF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+      --border-hairline: rgba(0, 0, 0, 0.08);
+      --surface-bg: #FFFFFF;
+      --surface-secondary: #F7F7F5;
+      --ink-primary: #111111;
+      --ink-secondary: #52525B;
+      --hatch-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .dark {
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --surface-bg: #0A0A0A;
+      --surface-secondary: #121212;
+      --ink-primary: #F5F5F7;
+      --ink-secondary: #A1A1AA;
+      --hatch-color: rgba(255, 255, 255, 0.055);
+    }
+
+    html {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: #E7EEF5;
+      background-image:
+        radial-gradient(ellipse 85% 55% at 72% 18%, rgba(255, 255, 255, 0.96) 0%, rgba(232, 241, 249, 0.72) 48%, rgba(203, 214, 226, 0) 78%),
+        radial-gradient(ellipse 65% 50% at 15% 10%, rgba(169, 179, 191, 0.35) 0%, rgba(215, 224, 234, 0) 70%),
+        radial-gradient(ellipse 90% 55% at 50% 98%, rgba(140, 154, 170, 0.38) 0%, rgba(190, 202, 216, 0.14) 55%, rgba(231, 238, 245, 0) 85%),
+        linear-gradient(155deg, #D5DDE6 0%, #EEF4FA 42%, #DCE6F0 72%, #BAC6D4 100%);
+      background-size: 100% 100%;
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      transition: background-color 0.35s var(--ease-apple), color 0.35s var(--ease-apple);
+    }
+
+    .dark body {
+      background-color: var(--surface-bg);
+      background-image: none;
+    }
+
+    .hairline-border {
+      border-color: var(--border-hairline);
+    }
+
+    /* Tactile Press Micro-interaction */
+    .press {
+      transition: transform 0.18s var(--ease-apple), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+    .press:active {
+      transform: scale(0.97);
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.55s var(--ease-apple), transform 0.55s var(--ease-apple);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Apple Frosted Glass Sticky Header */
+    .glass-nav {
+      background-color: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .dark .glass-nav {
+      background-color: rgba(10, 10, 10, 0.72);
+    }
+
+    /* Apple-Grade Margin Canvas: Fading Architectural Blueprint Lines + Corner Dots */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 0 0, rgba(17, 24, 39, 0.22) 1.25px, transparent 1.25px),
+        linear-gradient(to right, rgba(17, 24, 39, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-position: 0 0;
+      -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, #000 32%, transparent 100%);
+      mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, #000 32%, transparent 100%);
+    }
+
+    .dark body::before {
+      background-image:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.2) 1.25px, transparent 1.25px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    }
+
+    /* Ultra-Subtle Frosted Film Grain (Eliminates gradient banding) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .dark body::after {
+      opacity: 0.035;
+    }
+
+    .hatch-divider {
+      height: 28px;
+      width: 100%;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        var(--hatch-color) 6px,
+        var(--hatch-color) 7px
+      );
+    }
+    .accordion-chevron {
+      transition: transform 0.35s var(--ease-apple);
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s var(--ease-apple);
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Segmented Pill Control */
+    .segment-indicator {
+      transition: transform 0.36s var(--ease-apple), width 0.36s var(--ease-apple);
+      will-change: transform, width;
+    }
+
+    /* Live Availability Dot Pulse */
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .status-pulse {
+      animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Lighthouse Gauge Ring Animation */
+    .gauge-ring {
+      transition: stroke-dashoffset 1.15s var(--ease-apple);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Apple Sheet Modal / Drawer */
+    .sheet-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-apple);
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet-panel {
+      transform: translateY(20px) scale(0.985);
+      opacity: 0;
+      transition: transform 0.38s var(--ease-apple), opacity 0.28s var(--ease-apple);
+    }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Dynamic Island Style Toast */
+    #toast {
+      transform: translate(-50%, 24px) scale(0.94);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.38s var(--ease-apple), opacity 0.26s var(--ease-apple);
+    }
+    #toast.show {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+    }
+
+    /* Hide scrollbar cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Nav active link underline dot */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link.active {
+      color: var(--ink-primary);
+    }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: #233DFF;
+      transform: translateX(-50%);
+    }
+    .dark .nav-link.active::after {
+      background-color: #4D6BFF;
+    }
+  </style>
 </head>
+<body class="font-sans selection:bg-[#233DFF] selection:text-white dark:selection:bg-[#4D6BFF]">
 
-<body>
+  <!-- Main Outer Frame: chanhdai.com centered narrow editorial column with hairline vertical borders -->
+  <div class="min-h-screen w-full flex flex-col">
+    <div class="w-full max-w-3xl mx-auto flex-1 border-x hairline-border flex flex-col bg-white/55 dark:bg-[#0A0A0A] backdrop-blur-sm">
 
-    <!-- Header -->
-    <div class="header">
-        <div class="header-left">
-            <img src="./images/profileFav.jpg" alt="header-logo">
-            <span>Portfolio</span>
+      <!-- 1. Sticky Frosted Glass Navigation Bar -->
+      <header class="sticky top-0 z-40 h-14 px-4 sm:px-6 flex items-center justify-between glass-nav">
+        <a href="#top" class="flex items-center gap-2.5 press group">
+          <span class="w-7 h-7 rounded-lg bg-[#111111] dark:bg-[#F5F5F7] text-white dark:text-[#0A0A0A] font-mono text-[11px] font-semibold flex items-center justify-center tracking-tight group-hover:bg-[#233DFF] dark:group-hover:bg-[#4D6BFF] dark:group-hover:text-white transition-colors">
+            AK
+          </span>
+          <span class="hidden sm:inline font-mono text-xs font-medium tracking-tight text-zinc-700 dark:text-zinc-300">
+            ali.dev
+          </span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-[12px] font-medium text-zinc-500 dark:text-zinc-400">
+          <a href="#about" class="nav-link hover:text-zinc-900 dark:hover:text-white transition-colors">About</a>
+          <a href="#experience" class="nav-link hover:text-zinc-900 dark:hover:text-white transition-colors">Experience</a>
+          <a href="#projects" class="nav-link hover:text-zinc-900 dark:hover:text-white transition-colors">Projects</a>
+          <a href="#skills" class="nav-link hover:text-zinc-900 dark:hover:text-white transition-colors">Skills</a>
+          <a href="#contact" class="nav-link hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Spotlight Cmd+K + Theme Toggle + Mobile Menu -->
+        <div class="flex items-center gap-1.5">
+          <button id="cmdTrigger" type="button" aria-label="Open command palette" class="press hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-[11px] font-mono text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-600">
+            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <span>⌘K</span>
+          </button>
+
+          <button id="themeToggle" type="button" aria-label="Toggle color theme" class="press p-2 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white">
+            <!-- Sun Icon -->
+            <svg class="w-3.5 h-3.5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5m0 15V21m9-9h-1.5M4.5 12H3m15.364-6.364l-1.06 1.06M6.696 17.304l-1.06 1.06m12.728 0l-1.06-1.06M6.696 6.696l-1.06-1.06M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <!-- Moon Icon -->
+            <svg class="w-3.5 h-3.5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" class="md:hidden press p-2 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-600 dark:text-zinc-300">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16"/>
+            </svg>
+          </button>
         </div>
-        <div class="header-right">
-            <ul>
-                <li><a href="#section1">Home</a></li>
-                <li><a href="#section2">About</a></li>
-                <li><a href="#section3">Experience</a></li>
-                <li><a href="#section4">Work</a></li>
-                <li><a href="#section5">Contact</a></li>
+      </header>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobileMenu" class="hidden md:hidden border-b hairline-border bg-[#F7F7F5] dark:bg-[#121212] px-5 py-3 text-sm font-medium space-y-2">
+        <a href="#about" class="block py-1.5 text-zinc-700 dark:text-zinc-300 hover:text-[#233DFF] dark:hover:text-[#4D6BFF]">About</a>
+        <a href="#experience" class="block py-1.5 text-zinc-700 dark:text-zinc-300 hover:text-[#233DFF] dark:hover:text-[#4D6BFF]">Experience</a>
+        <a href="#projects" class="block py-1.5 text-zinc-700 dark:text-zinc-300 hover:text-[#233DFF] dark:hover:text-[#4D6BFF]">Projects</a>
+        <a href="#skills" class="block py-1.5 text-zinc-700 dark:text-zinc-300 hover:text-[#233DFF] dark:hover:text-[#4D6BFF]">Skills</a>
+        <a href="#contact" class="block py-1.5 text-zinc-700 dark:text-zinc-300 hover:text-[#233DFF] dark:hover:text-[#4D6BFF]">Contact</a>
+      </div>
+
+      <main id="top" class="flex-1">
+
+        <!-- 2. Hero / Profile Header -->
+        <section id="about" class="px-5 sm:px-8 pt-10 pb-10 sm:pt-14 sm:pb-12 border-b hairline-border">
+          <!-- Status Row -->
+          <div class="reveal flex flex-wrap items-center justify-between gap-3 mb-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F7F5] dark:bg-[#121212] border hairline-border">
+              <span class="relative flex h-2 w-2">
+                <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span class="font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">Available for opportunities</span>
+            </div>
+            <span class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">Kanpur, India · Remote / Relocation</span>
+          </div>
+
+          <!-- Identity Block -->
+          <div class="reveal flex items-start gap-4 sm:gap-5">
+            <div class="w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-[18px] bg-[#F7F7F5] dark:bg-[#121212] border hairline-border flex items-center justify-center shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <span class="font-sans font-bold text-xl sm:text-2xl tracking-tight text-[#233DFF] dark:text-[#4D6BFF]">AK</span>
+            </div>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-[28px] sm:text-[36px] font-bold tracking-display leading-[1.1] text-[#111111] dark:text-[#F5F5F7]">
+                  Ali Arshad Khan
+                </h1>
+                <!-- Subtle Verified Check -->
+                <svg class="w-5 h-5 text-[#233DFF] dark:text-[#4D6BFF] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified Developer">
+                  <path d="M12 2l2.4 2.1 3.1-.3 1.1 2.9 2.7 1.6-.6 3.1 1.6 2.7-2.2 2.2.3 3.1-3 .7-1.9 2.5-2.9-1.1-2.9 1.1-1.9-2.5-3-.7.3-3.1-2.2-2.2 1.6-2.7-.6-3.1 2.7-1.6 1.1-2.9 3.1.3L12 2zm-1.1 13.7l5.3-5.3-1.4-1.4-3.9 3.9-1.8-1.8-1.4 1.4 3.2 3.2z"/>
+                </svg>
+              </div>
+              <p class="mt-1.5 text-[15px] sm:text-base font-medium text-zinc-600 dark:text-zinc-400">
+                Full Stack Developer · Co-founder of <a href="https://shiftweb.in" target="_blank" rel="noopener" class="text-[#233DFF] dark:text-[#4D6BFF] hover:underline underline-offset-4">ShiftWeb</a>
+              </p>
+              <p class="mt-1.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-500">
+                React · Next.js · Node.js · Tailwind CSS · Gemini API
+              </p>
+            </div>
+          </div>
+
+          <!-- Exact Resume Summary -->
+          <p class="reveal mt-7 text-[15px] sm:text-[16px] leading-[1.65] text-zinc-600 dark:text-zinc-300 max-w-[65ch]">
+            Full stack developer (React, Next.js, Node) with 1+ years of experience and co-founder of ShiftWeb, a web agency. Ships production websites end to end, from Figma design to deployment, with a focus on performance, SEO, and clean reusable UI.
+          </p>
+
+          <!-- Direct Action Links -->
+          <div class="reveal mt-7 flex flex-wrap items-center gap-2">
+            <button data-copy-email type="button" class="press inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111111] dark:bg-[#F5F5F7] text-white dark:text-[#0A0A0A] text-xs font-medium hover:bg-[#233DFF] dark:hover:bg-[#4D6BFF] dark:hover:text-white">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copy Email
+            </button>
+
+            <a href="https://drive.google.com/file/d/YOUR_RESUME_FILE_ID/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#233DFF] dark:bg-[#4D6BFF] text-white text-xs font-medium hover:opacity-90">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Resume ↗
+            </a>
+
+            <a href="mailto:aliarshadkhan02@gmail.com" class="press inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600">
+              Email ↗
+            </a>
+
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="press inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600">
+              LinkedIn ↗
+            </a>
+
+            <a href="https://github.com/Ali-Arshad-Khan" target="_blank" rel="noopener" class="press inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600">
+              GitHub ↗
+            </a>
+
+            <a href="https://shiftweb.in" target="_blank" rel="noopener" class="press inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600">
+              ShiftWeb ↗
+            </a>
+          </div>
+        </section>
+
+        <!-- 3. Quick Specs Strip (2x2 hairline grid) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 border-b hairline-border text-sm">
+          <div class="px-5 sm:px-8 py-4 border-b sm:border-r hairline-border flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-lg bg-[#F7F7F5] dark:bg-[#121212] border hairline-border flex items-center justify-center text-zinc-500 shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Current Focus</div>
+              <div class="text-[13px] font-medium truncate">Co-founder &amp; Full Stack Dev @ ShiftWeb</div>
+            </div>
+          </div>
+
+          <div class="px-5 sm:px-8 py-4 border-b hairline-border flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-lg bg-[#F7F7F5] dark:bg-[#121212] border hairline-border flex items-center justify-center text-zinc-500 shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Location</div>
+              <div class="text-[13px] font-medium truncate">Kanpur, India (Relocation / Remote)</div>
+            </div>
+          </div>
+
+          <div class="px-5 sm:px-8 py-4 border-b sm:border-b-0 sm:border-r hairline-border flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-[#F7F7F5] dark:bg-[#121212] border hairline-border flex items-center justify-center text-zinc-500 shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Email</div>
+                <div class="font-mono text-[12px] font-medium truncate">aliarshadkhan02@gmail.com</div>
+              </div>
+            </div>
+            <button data-copy-email type="button" class="press px-2 py-1 rounded border hairline-border font-mono text-[10px] text-zinc-500 hover:text-white hover:bg-[#233DFF] dark:hover:bg-[#4D6BFF] hover:border-transparent shrink-0">
+              Copy
+            </button>
+          </div>
+
+          <div class="px-5 sm:px-8 py-4 flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-lg bg-[#F7F7F5] dark:bg-[#121212] border hairline-border flex items-center justify-center text-zinc-500 shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Phone</div>
+              <a href="tel:+917348716113" class="font-mono text-[12px] font-medium tabular hover:text-[#233DFF] dark:hover:text-[#4D6BFF] transition-colors">+91 7348716113</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hatched Divider -->
+        <div class="hatch-divider border-b hairline-border"></div>
+
+        <!-- 4. Experience Section (Expandable Accordions) -->
+        <section id="experience" class="border-b hairline-border">
+          <div class="px-5 sm:px-8 py-5 border-b hairline-border flex items-center justify-between">
+            <h2 class="text-xl sm:text-[22px] font-semibold tracking-heading">Experience</h2>
+            <span class="font-mono text-[11px] text-zinc-500 tabular">03 roles</span>
+          </div>
+
+          <!-- Populated dynamically by js/main.js from js/data/workData.js -->
+          <div id="experienceList" class="divide-y hairline-border"></div>
+        </section>
+
+        <!-- Hatched Divider -->
+        <div class="hatch-divider border-b hairline-border"></div>
+
+        <!-- 5. Selected Work / Projects Section -->
+        <section id="projects" class="border-b hairline-border">
+          <div class="px-5 sm:px-8 py-5 border-b hairline-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-baseline gap-2.5">
+              <h2 class="text-xl sm:text-[22px] font-semibold tracking-heading">Selected Work</h2>
+              <span class="font-mono text-[11px] text-zinc-500 tabular">(6)</span>
+            </div>
+
+            <!-- Sliding Segmented Filter Control -->
+            <div class="relative inline-flex items-center p-1 rounded-xl bg-[#F7F7F5] dark:bg-[#121212] border hairline-border self-start sm:self-auto max-w-full overflow-x-auto no-scrollbar">
+              <div id="segmentIndicator" class="segment-indicator absolute top-1 bottom-1 left-1 rounded-lg bg-white dark:bg-[#27272A] shadow-sm border border-black/[0.04] dark:border-white/[0.06]"></div>
+              <button type="button" data-filter="all" class="segment-btn relative z-10 px-2.5 py-1 text-[11.5px] font-medium whitespace-nowrap text-zinc-900 dark:text-white transition-colors">All</button>
+              <button type="button" data-filter="client" class="segment-btn relative z-10 px-2.5 py-1 text-[11.5px] font-medium whitespace-nowrap text-zinc-500 dark:text-zinc-400 transition-colors">Client</button>
+              <button type="button" data-filter="fullstack" class="segment-btn relative z-10 px-2.5 py-1 text-[11.5px] font-medium whitespace-nowrap text-zinc-500 dark:text-zinc-400 transition-colors">Full Stack</button>
+              <button type="button" data-filter="opensource" class="segment-btn relative z-10 px-2.5 py-1 text-[11.5px] font-medium whitespace-nowrap text-zinc-500 dark:text-zinc-400 transition-colors">Open Source</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Project Rows -->
+          <div id="projectsList" class="divide-y hairline-border"></div>
+
+          <!-- Collapsible More Projects & Experiments (7) -->
+          <div class="px-5 sm:px-8 py-5 border-t hairline-border bg-[#F7F7F5]/40 dark:bg-[#121212]/40">
+            <div class="flex justify-center">
+              <button id="toggleMoreProjects" type="button" aria-expanded="false" class="press inline-flex items-center gap-2 px-4 py-2 rounded-full border hairline-border bg-white dark:bg-[#141416] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600">
+                <span id="toggleMoreProjectsLabel">View more projects (7)</span>
+                <svg id="toggleMoreProjectsChevron" class="w-3.5 h-3.5 text-zinc-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+
+            <div id="moreProjectsDrawer" class="grid transition-[grid-template-rows] duration-500 ease-out" style="grid-template-rows: 0fr;">
+              <div class="overflow-hidden">
+                <!-- Populated dynamically by js/main.js from js/data/projectData.js -->
+                <div id="moreProjectsGrid" class="pt-5 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hatched Divider -->
+        <div class="hatch-divider border-b hairline-border"></div>
+
+        <!-- 6. Technical Skills Section -->
+        <section id="skills" class="border-b hairline-border">
+          <div class="px-5 sm:px-8 py-5 border-b hairline-border flex items-center justify-between">
+            <h2 class="text-xl sm:text-[22px] font-semibold tracking-heading">Technical Skills</h2>
+            <span class="font-mono text-[11px] text-zinc-500 tabular">03 groups</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x hairline-border">
+            <!-- Front End -->
+            <div class="reveal px-5 sm:px-6 py-6">
+              <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#233DFF] dark:text-[#4D6BFF] mb-3">Front End</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">JavaScript (ES6+)</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">React</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Next.js</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Tailwind CSS</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">HTML5</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">CSS3</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">WordPress</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-500 dark:text-zinc-400">TypeScript (in progress)</span>
+              </div>
+            </div>
+
+            <!-- Back End -->
+            <div class="reveal px-5 sm:px-6 py-6">
+              <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#233DFF] dark:text-[#4D6BFF] mb-3">Back End</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">REST APIs</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Node.js</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Express</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">SQL</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Firebase</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">MongoDB &amp; Mongoose</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Gemini API</span>
+              </div>
+            </div>
+
+            <!-- Testing & Other -->
+            <div class="reveal px-5 sm:px-6 py-6">
+              <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#233DFF] dark:text-[#4D6BFF] mb-3">Testing &amp; Other</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Jasmine</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Jest</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Git &amp; GitHub</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Netlify</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Render</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">CI/CD</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">Figma</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">NPM</span>
+                <span class="font-mono text-[10.5px] px-2.5 py-1 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] text-zinc-700 dark:text-zinc-300">UI/UX</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hatched Divider -->
+        <div class="hatch-divider border-b hairline-border"></div>
+
+        <!-- 7. Education & Certifications -->
+        <section class="grid grid-cols-1 md:grid-cols-2 border-b hairline-border">
+          <div class="reveal px-5 sm:px-8 py-7 border-b md:border-b-0 md:border-r hairline-border">
+            <h2 class="text-lg font-semibold tracking-heading mb-4">Education</h2>
+            <p class="font-mono text-[11px] text-zinc-500 tabular">October 2021 – July 2025</p>
+            <h3 class="mt-1.5 text-[15px] font-semibold tracking-tight">B.Tech in Computer Science and Engineering</h3>
+            <p class="mt-1 text-[13px] text-zinc-600 dark:text-zinc-400">Allenhouse Institute of Technology, A.K.T.U</p>
+          </div>
+
+          <div class="reveal px-5 sm:px-8 py-7">
+            <h2 class="text-lg font-semibold tracking-heading mb-4">Certifications &amp; Achievements</h2>
+            <ul class="space-y-3 text-[13px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#233DFF] dark:bg-[#4D6BFF] shrink-0"></span>
+                <span>Scrimba Certified – Advanced React (2025)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#233DFF] dark:bg-[#4D6BFF] shrink-0"></span>
+                <span>Learnyard Certified – Data Structure &amp; Algorithms (2024)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span>Event Coordinator: orchestrated tech events for 100+ participants, fostering collaboration and engagement.</span>
+              </li>
             </ul>
-            <a href="./Ali_Arshad_Khan_resume.pdf" target="_blank">
-            <button class="resume resume001">
-                Resume
-            </button>
-            </a>
-        </div>
-        <!-- card -->
-            <div class="card">
-                <span class="close">
-                    <img src="./images/close-svgrepo-com.svg" alt="">
-                </span>
-                <ul>
-                    <li><a href="#section1">Home</a></li>
-                    <li><a href="#section2">About</a></li>
-                    <li><a href="#section3">Experience</a></li>
-                    <li><a href="#section4">Work</a></li>
-                    <li><a href="#section5">Contact</a></li>
-                </ul>
-                <a href="./Ali_Arshad_Khan_resume.pdf" target="_blank">
-                <button class="resume">
-                    Resume
-                </button>
-                </a>
+          </div>
+        </section>
+
+        <!-- Hatched Divider -->
+        <div class="hatch-divider border-b hairline-border"></div>
+
+        <!-- 8. Contact Section -->
+        <section id="contact" class="px-5 sm:px-8 py-10 sm:py-12 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+            <div>
+              <h2 class="text-xl sm:text-[24px] font-semibold tracking-heading">Let’s build something sharp.</h2>
+              <p class="mt-1.5 text-[14px] text-zinc-600 dark:text-zinc-400">Open to full-stack roles, remote opportunities, and ShiftWeb projects.</p>
             </div>
-         <!-- card-end -->
-        <div class="burger">
-            <img src="./images/burger-menu-right-svgrepo-com.svg" alt="">
+            <div class="flex items-center gap-2">
+              <button data-copy-email type="button" class="press px-3 py-2 rounded-lg border hairline-border bg-[#F7F7F5] dark:bg-[#121212] font-mono text-[11px] hover:border-zinc-400 dark:hover:border-zinc-600">
+                Copy Email
+              </button>
+              <a href="tel:+917348716113" class="press px-3 py-2 rounded-lg bg-[#233DFF] dark:bg-[#4D6BFF] text-white text-xs font-medium hover:opacity-90">
+                Call ↗
+              </a>
+            </div>
+          </div>
+
+          <form id="contactForm" class="space-y-3" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="cName" type="text" placeholder="Your name" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F7F5] dark:bg-[#121212] border hairline-border text-[14px] placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#233DFF]/40 dark:focus:ring-[#4D6BFF]/40 transition-shadow" />
+              <input id="cEmail" type="email" placeholder="you@company.com" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F7F5] dark:bg-[#121212] border hairline-border text-[14px] placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#233DFF]/40 dark:focus:ring-[#4D6BFF]/40 transition-shadow" />
+            </div>
+            <textarea id="cMsg" rows="3" placeholder="Tell me about the role, timeline, or idea..." required class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F7F5] dark:bg-[#121212] border hairline-border text-[14px] placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#233DFF]/40 dark:focus:ring-[#4D6BFF]/40 transition-shadow resize-none"></textarea>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-mono text-[10.5px] text-zinc-400">Replies within 24 hours</span>
+              <button type="submit" class="press px-5 py-2.5 rounded-xl bg-[#111111] dark:bg-[#F5F5F7] text-white dark:text-[#0A0A0A] text-xs font-semibold hover:bg-[#233DFF] dark:hover:bg-[#4D6BFF] dark:hover:text-white">
+                Send Message
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <!-- 9. Minimal Footer with Live IST Clock -->
+      <footer class="px-5 sm:px-8 py-5 border-t hairline-border flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-zinc-500">
+        <span>© 2026 Ali Arshad Khan · Kanpur, India</span>
+        <div class="flex items-center gap-4">
+          <span id="istClock" class="tabular">--:--:-- IST</span>
+          <a href="#top" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Top ↑</a>
         </div>
+      </footer>
     </div>
-    <!-- Header-end -->
+  </div>
 
-    <!-- left Orientation -->
-   <div class="left">
-    <div class="social-icons">
-    <div class="github"><a href="https://github.com/Ali-Arshad-Khan" target="_blank"><i style="font-size:30px" class="fa">&#xf09b;</i></a></div>
-    <div class="twitter"><a href="https://x.com/its_arshad01" target="_blank"><i style="font-size:30px" class="fa">&#xf099;</i></a></div>
-    <div class="linkedin"><a href="https://www.linkedin.com/in/ali-arshad-khan/" target="_blank"><i style="font-size:30px" class="fa">&#xf08c;</i></a></div>
+  <!-- Apple Sheet: Project Case-Study Drawer -->
+  <div id="projectSheet" class="sheet-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/35 dark:bg-black/60 backdrop-blur-sm" aria-hidden="true">
+    <div id="sheetPanel" class="sheet-panel w-full max-w-xl rounded-t-3xl sm:rounded-2xl bg-white dark:bg-[#121212] border hairline-border shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <!-- Drag indicator (mobile) -->
+      <div class="sm:hidden w-full flex justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700"></div>
+      </div>
+
+      <div class="px-6 py-4 border-b hairline-border flex items-start justify-between gap-4">
+        <div>
+          <span id="sheetBadge" class="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#233DFF]/10 dark:bg-[#4D6BFF]/15 text-[#233DFF] dark:text-[#4D6BFF] mb-1.5"></span>
+          <h3 id="sheetTitle" class="text-xl font-semibold tracking-heading"></h3>
+        </div>
+        <button id="closeSheet" type="button" aria-label="Close modal" class="press p-1.5 rounded-full bg-[#F7F7F5] dark:bg-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-[14px] leading-[1.6] text-zinc-600 dark:text-zinc-300">
+        <p id="sheetSummary"></p>
+
+        <div id="sheetHighlightsWrap">
+          <h4 class="font-mono text-[10.5px] uppercase tracking-wider text-zinc-500 mb-2">Key Highlights</h4>
+          <ul id="sheetHighlights" class="space-y-2 text-[13.5px]"></ul>
+        </div>
+
+        <div id="sheetGaugesWrap" class="hidden pt-2">
+          <h4 class="font-mono text-[10.5px] uppercase tracking-wider text-zinc-500 mb-3">Lighthouse Scores</h4>
+          <div id="sheetGauges" class="grid grid-cols-4 gap-3 text-center"></div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[10.5px] uppercase tracking-wider text-zinc-500 mb-2">Stack</h4>
+          <div id="sheetStack" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div id="sheetFooter" class="px-6 py-4 border-t hairline-border bg-[#F7F7F5]/60 dark:bg-[#0A0A0A]/60 flex items-center justify-end gap-2"></div>
     </div>
-    <div class="vl2"></div>  
+  </div>
+
+  <!-- Spotlight Command Palette (Cmd+K / Ctrl+K) -->
+  <div id="cmdPalette" class="sheet-backdrop fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-black/30 dark:bg-black/60 backdrop-blur-sm" aria-hidden="true">
+    <div class="sheet-panel w-full max-w-md rounded-2xl bg-white dark:bg-[#141416] border hairline-border shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b hairline-border flex items-center gap-3">
+        <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        <input id="cmdInput" type="text" placeholder="Jump to section or action..." class="w-full bg-transparent text-sm focus:outline-none placeholder:text-zinc-400" />
+        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border hairline-border text-zinc-400">ESC</span>
+      </div>
+      <div id="cmdList" class="p-2 max-h-72 overflow-y-auto text-[13px]"></div>
     </div>
-    <!-- end -->
+  </div>
 
+  <!-- Dynamic Island Style Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 z-[60] flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#111111] dark:bg-[#F5F5F7] text-white dark:text-[#0A0A0A] font-mono text-[11.5px] font-medium shadow-xl whitespace-nowrap">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 dark:bg-emerald-600"></span>
+    <span id="toastText">Copied</span>
+  </div>
 
-    <!-- main-content -->
-
-    <div class="main">
-        <!-- section1 start -->
-        <div class="section1" id="section1">
-            <h1 class="hi">Hi, my name is</h1>
-            <h2 class="big-heading">Ali Arshad Khan.</h2>
-            <h3 class="big-heading">Frontend Developer — I build things for the web.</h3>
-            <!-- <h4 class="big-heading2">Frontend Developer</h4> -->
-            <!-- <p>B.Tech graduate from Allenhouse Institute of Technology, Kanpur, specializing in building and designing exceptional, user-friendly, and visually engaging digital experiences for the modern web using 
-                <span>React</span>
-                <span>JavaScript</span>
-                <span>TailwindCSS</span>
-                <span>Node</span>
-                <span>Express</span>
-                <span>MongoDB</span>
-            </p> -->
-            <p class="intro-text">
-                Focused on creating clean, user-friendly, and visually engaging web experiences using 
-                <a href="https://react.dev/" target="_blank">
-                    <span class="tech-tag"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg"> React</span>,
-                </a>
-                <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-                <span class="tech-tag"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg"> JavaScript</span>,
-                </a>
-                <a href="https://tailwindcss.com/" target="_blank">
-                <span class="tech-tag"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg"> TailwindCSS</span>,
-                </a>
-                <a href="https://nodejs.org/en" target="_blank">
-                <span class="tech-tag"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg"> Node</span>,
-                </a>
-                <a href="https://expressjs.com/" target="_blank">
-                <span class="tech-tag"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg"> Express</span> and 
-                </a>
-                <a href="https://www.mongodb.com/" target="_blank">
-                <span class="tech-tag"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg"> MongoDB</span> with a strong emphasis on UI design, accessibility, and performance.
-                </a>    
-            </p>
-            <a href="./Ali_Arshad_Khan_resume.pdf" target="_blank">
-            <button class="section1-resume resume">
-                Resume
-            </button>
-            </a>
-        </div>
-        <!-- section1 end -->
-
-        <!-- section2 start -->
-        <div class="section2" id="section2">
-            <div class="section2-top">
-            <div class="heading">About Me</div>
-            <div class="hr"></div>
-            </div>
-
-            <div class="section2-bottom">
-                <img src="./images/profile2.jpg" class="profile2" alt="">
-                <div class="section2-bottom-left">
-                    <div>Hi, I’m Ali Arshad Khan — a B.Tech graduate from Allenhouse Institute of Technology, Kanpur and a frontend developer who enjoys building for the web.</div>
-                    <div>I started my journey in 2022, learning HTML and CSS through custom projects, and now focus on creating clean, modern, and accessible web experiences.</div>
-                    <div>Here are a few technologies I’ve been working with recently:</div>
-                    
-                    <ul class="skill-list">
-                        <!-- <li>&#8250;React</li>
-                        <li>&#8250;JavaScript (ES6+)</li>
-                        <li>&#8250;Node</li>
-                        <li>&#8250;Express</li>
-                        <li>&#8250;MongoDB</li>
-                        <li>&#8250;Tailwind CSS</li>
-                        <li>&#8250;TypeScript (in progress)</li>
-                        <li>&#8250;Next (in progress)</li> -->
-                         <span class="tech-tag1">
-                            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React">
-                            <span class="tooltip">React</span>
-                        </span>
-                        <span class="tech-tag1">
-                            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript">
-                            <span class="tooltip">JavaScript</span>
-                        </span>
-                        <span class="tech-tag1">
-                            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS">
-                            <span class="tooltip">Tailwind CSS</span>
-                        </span>
-                        <span class="tech-tag1">
-                            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js">
-                            <span class="tooltip">Node.js</span>
-                        </span>
-                        <span class="tech-tag1">
-                            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg" alt="Express">
-                            <span class="tooltip">Express</span>
-                        </span>
-                        <span class="tech-tag1">
-                            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB">
-                            <span class="tooltip">MongoDB</span>
-                        </span>
-                        <span class="tech-tag1">
-                           <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript">
-                            <span class="tooltip">TypeScript (in progress)</span>
-                        </span>
-                        <span class="tech-tag1">
-                           <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg" alt="Next.js">
-                            <span class="tooltip">Next.js (in progress)</span>
-                        </span>
-                    </ul> 
-                  
-                </div>
-                
-            </div>
-        </div>
-
-        <!-- section2 end -->
-
-        <!-- Section 3 -->
-        <div class="section3" id="section3">
-            <div class="section3-top">
-                <div class="heading">Where I've Worked</div>
-                <div class="hr"></div>
-                </div>
-                <div class="work">
-                <div class="left-locked">
-                    <ol class="company-list" id="company-list">
-                        <li class="active">Netcamp</li>
-                        <li>AW Digital</li>
-                        <!-- <li>Locked</li> -->
-                        <!-- <li>Loked</li>
-                        <li>Loked</li> -->
-                    </ol>
-                </div>
-                <!-- <div class="locked"> -->
-                    <!-- <img src="./Images/worked.png" alt="">
-                    <div class="bar1"></div>
-                    <button class="lock"><i class="fa fa-lock" style="font-size:48px;color:black"></i></button>
-                    <div class="bar2"></div> -->
-                    <!-- Main Content -->
-    <div class="content" id="content">
-        <h2>Netcamp <span class="highlight">@ Netcamp Solutions Private Limited</span></h2>
-        <p><strong>4th July 2024 &mdash; 24th August 2024</strong></p>
-        <ul>
-            <li>Designed and developed the frontend of an Online Railway Ticket Booking System using HTML, CSS, and JavaScript.</li>
-            <li>Gained hands-on experience in Web Development, Android App Development, and Network Management.</li>
-            <li>Successfully completed internship projects by demonstrating self-motivation and delivering tasks on time.</li>
-            
-        </ul>
-    </div>
-                <!-- </div>     -->
-            </div>
-        </div>
-
-        <!-- section 3 end -->
-
-    
-
-        <!-- Section 4 start -->
-        <div class="section4" id="section4">
-            <div class="section4-top">
-                <div class="heading">Some Things I've Built
-                </div>
-                <div class="hr"></div>
-                </div>
-
-                <!-- <div class="cards">
-
-
-
-        </div> -->
-
-        <!-- boom -->
-         
-        <!-- <div class="projects">
-            
-        
-        </div> -->
-
-        <div class="projects-container">
-           <!-- <div class="project-card">
-            <div class="project-card-top">
-                
-            </div>
-            <div class="project-card-middle">
-                <h1>Vanlife</h1>
-                <div class="link">
-                    <a href="${project.cardLinks.github}" target="_blank" style="color:black"><i style="font-size:22px" class="fa">&#xf09b;</i></a>
-                    <a href="${project.cardLinks.external}" target="_blank" style="color:black"><i class="fa fa-external-link" style="font-size:20px"></i></a>
-                </div>
-            </div>
-            <div class="project-card-bottom">
-                <p>A responsive van rental app built with React, React Router, Vite, Firebase (for data), and MirageJS (for demo auth). Explore vans, filter listings, and access a host dashboard with seamless routing.</p>
-                <span>React</span>
-                <span>React-Router</span>
-                <span>JavaScript</span>
-                <span>CSS</span>
-                <span>Firebase</span>
-                <span>Netlify</span>
-            </div>
-           </div> -->
-        
-        </div>
-        
-
-        <!-- boom end -->
-
-
-        </div>
-
-
-        <!-- section 4 end -->
-
-
-
-    </div>
-
-    <!-- end -->
-
-    <!-- Section 5 start -->
-
-    <div class="section5" id="section5">
-        <div class="connect">
-            <h4>What's Next?</h4>
-            <h1>Get In Touch</h1>
-            <p>Currently I'm looking for any new opportunities, my inbox is always open. Whether you have a question or just want to say hi, I’ll try my best to get back to you!</p>
-            <div class="bottom-mail">Email: aliarshadkhan02@gmail.com</div>
-            <a href="mailto:aliarshadkhan02@gmail.com" target="_blank">
-            <button>Say Hello</button>
-            </a>
-            <div class="socials">
-                
-                <span><a href="https://github.com/Ali-Arshad-Khan" target="_blank"><i style="font-size:25px" class="fa">&#xf09b;</i></a></span>
-                <span><a href="https://x.com/its_arshad01" target="_blank"><i style="font-size:25px" class="fa">&#xf099;</i></a></span>
-                <span><a href="https://www.linkedin.com/in/ali-arshad-khan/" target="_blank"><i style="font-size:25px" class="fa">&#xf08c;</i></a></span>
-            </div>
-            <div class="credit">
-                Design & developed by Ali Arshad Khan
-            </div>
-        </div>
-    </div>
-
-    <!-- Section 5 start end-->
-
-
-    <!-- Right Orientation -->
-    <div class="right">
-        <div class="mail">
-            <p>aliarshadkhan02.com
-                
-            </p>
-        </div>
-        <div class="vl1"></div>  
-    </div>
-
-    
-    <script src="./javascript/script.js"></script>
-    <script type="module" src="./javascript/main.js"></script>
+  <!-- Modular Portfolio Script (imports projectData.js & workData.js) -->
+  <script type="module" src="/Portfolio-Ali-Arshad-Khan/javascript/main.js"></script>
 </body>
 </html>

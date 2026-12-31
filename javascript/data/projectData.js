@@ -1,217 +1,159 @@
-const reactIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React"></img>`
-const nodeIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js">`
-const expressIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg" alt="Express">`
-const mongodbIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB">`
-const tailwindIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS">`
-const javascriptIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript">`
-const cssIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3">`
-const htmlIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5">`
-const firebaseIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/firebase/firebase-original.svg" alt="Firebase">`
-const netlifyIcon = `<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/netlify/netlify-original.svg" alt="Netlify">`
-const rendericon = `<img class="render-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/render.svg" alt="Render">`
-const npmIcon = `<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/npm/npm-original-wordmark.svg" alt="npm">`
-const reactrouterIcon = `<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/reactrouter/reactrouter-original.svg" alt="React Router">`
-const jasmineIcon = `<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jasmine/jasmine-original.svg" alt="Jasmine">`
-const pythonIcon = `<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python">`
-const flaskIcon = `<img class="invert-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="Flask">`
-const githubIcon = `https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/github.svg`
-const huggingfaceIcon = `<img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/huggingface.svg" alt="Hugging Face">`
+// js/data/projectData.js
+// Add, edit, or remove projects here anytime — main.js will render them automatically.
 
-export const projects=[{
-    img : "./javascript/data/data-images/spendwise.png",
-    heading : "Hosted Project",
-    title : "Spendwise",
-    description : "Spendwise is a modern, smart, and intuitive full-stack expense tracker that helps users manage finances effortlessly. With AI-powered insights, a clean UI, interactive analytics, charts, and export features — Spendwise makes personal finance simple and stress-free.",
-    teckStack : {
-        span1:reactIcon,
-        span2:nodeIcon,
-        span3:expressIcon,
-        span4:mongodbIcon,
-        span5:tailwindIcon,
-        span6:javascriptIcon,
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/spendwise",
-        external:"https://spendwise-mqxp.onrender.com/",
-    },
-},
-    {
-    img : "./javascript/data/data-images/vanlife.png",
-    heading : "Hosted Project",
-    title : "Van Life",
-    description : "A responsive van rental app built with React, React Router, Vite, Firebase (for data), and MirageJS (for demo auth). Explore vans, filter listings, and access a host dashboard with seamless routing.",
-    teckStack : {
-        span1:reactIcon,
-        span2:javascriptIcon,
-        span3:cssIcon,
-        span4:firebaseIcon,
-        span5:netlifyIcon,
-        span6:reactrouterIcon,
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/van-life",
-        external:"https://tryvanlife.netlify.app/",
-    },
-},{
-    img : "./javascript/data/data-images/reaxify.png",
-    heading : "Hosted Project",
-    title : "Reaxify Component Library",
-    description : "Reaxify is a customizable, lightweight React component library featuring reusable UI components like Badge, Banner, Testimonial, Tooltip, ToastPopup, Card, and Loading Screen for building modern interfaces quickly.",
-    teckStack : {
-        span1:reactIcon,
-        span2:javascriptIcon,
-        span3:cssIcon,
-        span4:npmIcon,
-        span5:netlifyIcon,
-        span6:"",
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/reaxify-component-library",
-        external:"https://reaxify-component-library.netlify.app/",
-    },
-},{
-    img : "./javascript/data/data-images/assembly.png",
-    heading : "Hosted Project",
-    title : "Assembly Endgame",
-    description : "Assembly Endgame is a responsive word guessing game built with React, HTML, CSS, and JavaScript, showcasing state management, conditional rendering, modern UI, and interactive gameplay with 8 guess attempts.",
-    teckStack : {
-        span1:reactIcon,
-        span2:cssIcon,
-        span3:javascriptIcon,
-        span4:netlifyIcon,
-        span5:"",
-        span6:"",
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/Assembly-Endgame",
-        external:"https://assembly-endgame-project.netlify.app/",
-    },
-},
-{
-    img : "./javascript/data/data-images/amazone.png",
-    heading : "Hosted Project",
-    title : "Amazon Clone",
-    description : "A responsive e-commerce website with product search, listings, shopping cart, and a simulated checkout process, optimized for both mobile and desktop.",
-    teckStack : {
-        span1:htmlIcon,
-        span2:cssIcon,
-        span3:javascriptIcon,
-        span4:jasmineIcon,
-        span5:netlifyIcon,
-        span6:"",
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/Amazon-clone-project",
-        external:"https://amazon-clone-project-by-aliarshadkhan.netlify.app/",
-    },
-},{
-    img : "./javascript/data/data-images/book.png",
-    heading : "Hosted Project",
-    title : "Book Recommendation System",
-    description : "Book Recommendation System is a flask based mini project which uses collaborative filtering to recommend related books to the user based on author's rating.",
-    teckStack : {
-        span1:htmlIcon,
-        span2:cssIcon,
-        span3:javascriptIcon,
-        span4:flaskIcon,
-        span5:pythonIcon,
-        span6:rendericon,
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/Book-Recommendation-System",
-        external:"https://book-recommendation-system-je8a.onrender.com/",
-    },
-},
-// {
-//     img : "./javascript/data/data-images/project2.png",
-//     heading : "Hosted Project",
-//     title : "Youtube-clone",
-//     description : "This is a mini project of youtube clone which is based on html & css only. The main focus of this project is on the layout of the elements and how important layout is in making responsive websites.",
-//     teckStack : {
-//         span1:"Html",
-//         span2:"Css",
-//         span3:"Github-Pages",
-//         span4:"",
-//         span5:"",
-//         span6:"",
-//     },
-//     cardLinks:{
-//         github:"https://github.com/Ali-Arshad-Khan/Youtube-clone",
-//         external:"https://ali-arshad-khan.github.io/Youtube-clone/",
-//     },
-// },
+export const PROJECTS = [
+  {
+    id: 'justyaari',
+    title: 'JustYaari',
+    category: 'client', // 'client' | 'fullstack' | 'opensource'
+    badge: 'Client Work',
+    summary:
+      'Next.js travel platform engineered to move manual inquiries online, featuring SEO-friendly SSR, REST API integration, and WhatsApp booking flows.',
+    highlights: [
+      'Designed and built the entire frontend from UI to production.',
+      'Implemented trip listings, day-wise itinerary pages, image galleries, WhatsApp booking, and callback forms connected to REST APIs.',
+      'Delivered SEO-friendly server-side rendering and supervised the admin panel developer.'
+    ],
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'REST APIs', 'SSR'],
+    links: [{ label: 'justyaari.com', url: 'https://justyaari.com' }]
+  },
+  {
+    id: 'kickxwear',
+    title: 'Kickxwear',
+    category: 'client',
+    badge: 'Client Work',
+    summary:
+      'Responsive e-commerce storefront delivered from UI design to production with 12+ SEO-optimized server-rendered pages.',
+    highlights: [
+      'Led the frontend architecture with Next.js and Tailwind CSS (May–June 2026).',
+      'Built 12+ responsive, SEO-optimized pages with server-side rendering and REST API integration.',
+      'Created reusable component systems and optimized image delivery for fast load times.'
+    ],
+    stack: ['Next.js', 'Tailwind CSS', 'SSR', 'E-Commerce'],
+    links: [{ label: 'kickxwear.in', url: 'https://kickxwear.in' }]
+  },
+  {
+    id: 'spendwise',
+    title: 'Spendwise AI',
+    category: 'fullstack',
+    badge: 'Full Stack',
+    summary:
+      'AI-powered expense management platform with secure authentication, real-time financial dashboards, and a context-aware Gemini API chatbot.',
+    highlights: [
+      'Built secure authentication, full CRUD operations, financial dashboards, and real-time analytics.',
+      'Integrated a Gemini API chatbot using each user’s stored expense data as context for natural-language queries (monthly spend, largest expense, top three expenses).'
+    ],
+    stack: ['React', 'Tailwind CSS', 'Node', 'Express', 'MongoDB', 'Gemini API'],
+    links: [
+      { label: 'Live Demo', url: 'https://spendwise-mqxp.onrender.com/' },
+      { label: 'GitHub', url: 'https://github.com/Ali-Arshad-Khan/spendwise' }
+    ]
+  },
+  {
+    id: 'reaxify',
+    title: 'Reaxify',
+    category: 'opensource',
+    badge: 'Open Source',
+    summary:
+      'Reusable React component library published on NPM and adopted by 10+ developers, engineered for modularity, accessibility, and speed.',
+    highlights: [
+      'Published a modular, well-documented React UI library on NPM adopted by 10+ developers.',
+      'Achieved 97 Performance, 93 Accessibility, 100 Best Practices, and 91 SEO on Lighthouse.'
+    ],
+    stack: ['React', 'CSS', 'Vite', 'NPM'],
+    lighthouse: [
+      { label: 'Perf', score: 97, color: '#10B981' },
+      { label: 'A11y', score: 93, color: '#10B981' },
+      { label: 'Best', score: 100, color: '#10B981' },
+      { label: 'SEO', score: 91, color: '#10B981' }
+    ],
+    links: [
+      { label: 'Live Demo', url: 'https://reaxify-component-library.netlify.app/' },
+      { label: 'GitHub', url: 'https://github.com/Ali-Arshad-Khan/reaxify-component-library' }
+    ]
+  },
+  {
+    id: 'shiftweb',
+    title: 'ShiftWeb Agency',
+    category: 'client',
+    badge: 'Client Work',
+    summary:
+      'Custom agency website designed and built from scratch to showcase web development, UI/UX, and production engineering services.',
+    highlights: [
+      'Designed end to end in Figma and shipped to production.',
+      'Built for crisp editorial readability, responsive layout, and strong conversion flows.'
+    ],
+    stack: ['Next.js', 'Tailwind CSS', 'UI/UX'],
+    links: [{ label: 'shiftweb.in', url: 'https://shiftweb.in' }]
+  },
+  {
+    id: 'vanlife',
+    title: 'Vanlife',
+    category: 'opensource',
+    badge: 'Open Source',
+    summary:
+      'Frontend travel and van-rental interface built with React and React Router featuring smooth client-side navigation and filtering.',
+    highlights: [
+      'Built clean responsive UI with dynamic route-based filtering.',
+      'Focused on component reusability and intuitive user flows.'
+    ],
+    stack: ['React', 'React Router', 'UI'],
+    links: [
+      { label: 'Live Demo', url: 'https://tryvanlife.netlify.app/' },
+      { label: 'GitHub', url: 'https://github.com/Ali-Arshad-Khan/van-life' }
+    ]
+  }
+];
 
-{
-    img : "./javascript/data/data-images/calculator.png",
-    heading : "Hosted Project",
-    title : "Calculator",
-    description : "This is a simple calculator application that performs basic arithmetic operations such as addition, subtraction, multiplication, and division. The project is designed to demonstrate fundamental programming concepts and user interface development.",
-    teckStack : {
-        span1:htmlIcon,
-        span2:cssIcon,
-        span3:javascriptIcon,
-        span4:netlifyIcon,
-        span5:"",
-        span6:"",
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/Calculator",
-        external:"https://calci-mini-project.netlify.app/",
-    },
-},
-{
-    img : "./javascript/data/data-images/rock.png",
-    heading : "Hosted Project",
-    title : "Rock Paper Scissor",
-    description : "A simple yet engaging Rock Paper Scissors game implemented using JavaScript, HTML, and CSS. This project provides a fun way to interact with basic game logic and user interface elements.",
-    teckStack : {
-        span1:htmlIcon,
-        span2:cssIcon,
-        span3:javascriptIcon,
-        span4:netlifyIcon,
-        span5:"",
-        span6:"",
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/Rock-Paper-Scissor-Game",
-        external:"https://rock-paper-scissor-game-mini-project.netlify.app/",
-    },
-},
-{
-    img : "./javascript/data/data-images/tenzies.png",
-    heading : "Hosted Project",
-    title : "Tenzies",
-    description : "Tenzies is a responsive dice game using HTML, CSS, JavaScript, and React. It features state management, conditional rendering, and user interaction, allowing players to freeze dice and roll until all match.",
-    teckStack : {
-        span1:reactIcon,
-        span2:javascriptIcon,
-        span3:cssIcon,
-        span4:netlifyIcon,
-        span5:"",
-        span6:"",
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/Tenzies",
-        external:"https://tenzies-mini-project.netlify.app/",
-    },
-},
-{
-    img : "./javascript/data/data-images/chef.png",
-    heading : "Hosted Project",
-    title : "Chef Claude",
-    description : "Chef Claude is a responsive recipe suggestion app built with React. It takes user-provided ingredients and fetches matching recipes using API integration. The project demonstrates state management, props, conditional rendering, and responsive design.",
-    teckStack : {
-        span1:reactIcon,
-        span2:jasmineIcon,
-        span3:cssIcon,
-        span4:huggingfaceIcon,
-        span5:netlifyIcon,
-        span6:"",
-    },
-    cardLinks:{
-        github:"https://github.com/Ali-Arshad-Khan/Chef-Claude-Project",
-        external:"https://project-chef-claude.netlify.app/",
-    },
-},
-
-]
+export const MORE_PROJECTS = [
+  {
+    title: 'Chef Claude',
+    tag: 'React · AI',
+    description: 'Recipe suggestion app that takes user ingredients and fetches matching recipes via API.',
+    liveUrl: 'https://chef-claude-ai-recipe-app.netlify.app/',
+    githubUrl: 'https://github.com/Ali-Arshad-Khan/Chef-Claude'
+  },
+  {
+    title: 'Assembly Endgame',
+    tag: 'React · JS',
+    description: 'Responsive word-guessing game with 8 attempts, state management, and conditional rendering.',
+    liveUrl: 'https://assembly-endgame-project.netlify.app/',
+    githubUrl: 'https://github.com/Ali-Arshad-Khan/Assembly-Endgame'
+  },
+  {
+    title: 'Tenzies',
+    tag: 'React · CSS3',
+    description: 'Interactive dice game where players freeze dice and roll until every die matches.',
+    liveUrl: 'https://tenzies-mini-project.netlify.app/',
+    githubUrl: 'https://github.com/Ali-Arshad-Khan/Tenzies'
+  },
+  {
+    title: 'Amazon Clone',
+    tag: 'JS · Jasmine',
+    description: 'Responsive e-commerce storefront with product search, cart, and simulated checkout.',
+    liveUrl: 'https://amazon-clone-project-by-aliarshadkhan.netlify.app/',
+    githubUrl: 'https://github.com/Ali-Arshad-Khan/Amazon-clone-project'
+  },
+  {
+    title: 'Book Recommendation System',
+    tag: 'Python · Flask',
+    description: 'Collaborative-filtering mini project recommending books based on ratings.',
+    liveUrl: 'https://book-recommendation-system-je8a.onrender.com/',
+    githubUrl: 'https://github.com/Ali-Arshad-Khan/Book-Recommendation-System'
+  },
+  {
+    title: 'Calculator',
+    tag: 'HTML · CSS · JS',
+    description: 'Lightweight arithmetic calculator for basic operations and clean UI logic.',
+    liveUrl: 'https://ali-arshad-khan.github.io/Calculator/',
+    githubUrl: 'https://github.com/Ali-Arshad-Khan/Calculator'
+  },
+  {
+    title: 'Rock Paper Scissor',
+    tag: 'HTML · CSS · JS',
+    description: 'Classic browser game implementing clean game state logic and interactive UI feedback.',
+    liveUrl: 'https://ali-arshad-khan.github.io/Rock-Paper-Scissor-Game/',
+    githubUrl: 'https://github.com/Ali-Arshad-Khan/Rock-Paper-Scissor-Game',
+    spanFull: true
+  }
+];
