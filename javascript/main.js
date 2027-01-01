@@ -96,7 +96,7 @@ function renderMoreProjects() {
       </div>
       <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-2.5">${p.description}</p>
       <div class="flex items-center gap-3 font-mono text-[10.5px]">
-        <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-[#233DFF] dark:text-[#4D6BFF] hover:underline">Live ↗</a>
+        ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-[#233DFF] dark:text-[#4D6BFF] hover:underline">Live ↗</a>` : ''}
         <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-white">GitHub ↗</a>
       </div>
     </div>
@@ -324,7 +324,7 @@ const CMD_ITEMS = [
   { label: 'Jump to Technical Skills', hint: '#skills', action: () => (location.hash = '#skills') },
   { label: 'Jump to Contact', hint: '#contact', action: () => (location.hash = '#contact') },
   { label: 'Copy Email Address', hint: 'Action', action: () => navigator.clipboard.writeText('aliarshadkhan02@gmail.com').then(() => showToast('Email copied to clipboard')).catch(() => showToast('aliarshadkhan02@gmail.com')) },
-  { label: 'Open Resume (PDF)', hint: 'New Tab', action: () => window.open('./assets/resume.pdf', '_blank', 'noopener') },
+  { label: 'Open Resume (PDF)', hint: 'New Tab', action: () => window.open('./assets/Ali_Arshad_Khan_Resume.pdf', '_blank', 'noopener') },
   { label: 'Toggle Dark / Light Mode', hint: 'Theme', action: () => themeToggle?.click() },
   { label: 'Open GitHub Profile', hint: 'External', action: () => window.open('https://github.com/Ali-Arshad-Khan', '_blank', 'noopener') },
   { label: 'Open ShiftWeb', hint: 'External', action: () => window.open('https://shiftweb.in', '_blank', 'noopener') }

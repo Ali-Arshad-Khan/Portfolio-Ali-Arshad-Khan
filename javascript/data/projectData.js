@@ -85,47 +85,23 @@ export const PROJECTS = [
     ],
     stack: ['Next.js', 'Tailwind CSS', 'UI/UX'],
     links: [{ label: 'shiftweb.in', url: 'https://shiftweb.in' }]
-  },
-  {
-    id: 'vanlife',
-    title: 'Vanlife',
-    category: 'opensource',
-    badge: 'Open Source',
-    summary:
-      'Frontend travel and van-rental interface built with React and React Router featuring smooth client-side navigation and filtering.',
-    highlights: [
-      'Built clean responsive UI with dynamic route-based filtering.',
-      'Focused on component reusability and intuitive user flows.'
-    ],
-    stack: ['React', 'React Router', 'UI'],
-    links: [
-      { label: 'Live Demo', url: 'https://tryvanlife.netlify.app/' },
-      { label: 'GitHub', url: 'https://github.com/Ali-Arshad-Khan/van-life' }
-    ]
   }
 ];
 
 export const MORE_PROJECTS = [
   {
-    title: 'Chef Claude',
-    tag: 'React · AI',
-    description: 'Recipe suggestion app that takes user ingredients and fetches matching recipes via API.',
-    liveUrl: 'https://chef-claude-ai-recipe-app.netlify.app/',
-    githubUrl: 'https://github.com/Ali-Arshad-Khan/Chef-Claude'
+    title: 'Spiral Sounds',
+    tag: 'Node · Express · SQLite',
+    description: 'Full-stack vinyl store with genre filtering, search, persistent cart, and session-based auth using bcryptjs.',
+    liveUrl: '',
+    githubUrl: 'https://github.com/Ali-Arshad-Khan/spiral-sounds'
   },
   {
-    title: 'Assembly Endgame',
-    tag: 'React · JS',
-    description: 'Responsive word-guessing game with 8 attempts, state management, and conditional rendering.',
-    liveUrl: 'https://assembly-endgame-project.netlify.app/',
-    githubUrl: 'https://github.com/Ali-Arshad-Khan/Assembly-Endgame'
-  },
-  {
-    title: 'Tenzies',
-    tag: 'React · CSS3',
-    description: 'Interactive dice game where players freeze dice and roll until every die matches.',
-    liveUrl: 'https://tenzies-mini-project.netlify.app/',
-    githubUrl: 'https://github.com/Ali-Arshad-Khan/Tenzies'
+    title: 'Vanlife',
+    tag: 'React · Router',
+    description: 'Frontend travel and van-rental interface featuring smooth client-side navigation and dynamic filtering.',
+    liveUrl: 'https://tryvanlife.netlify.app/',
+    githubUrl: 'https://github.com/Ali-Arshad-Khan/van-life'
   },
   {
     title: 'Amazon Clone',
@@ -140,20 +116,5 @@ export const MORE_PROJECTS = [
     description: 'Collaborative-filtering mini project recommending books based on ratings.',
     liveUrl: 'https://book-recommendation-system-je8a.onrender.com/',
     githubUrl: 'https://github.com/Ali-Arshad-Khan/Book-Recommendation-System'
-  },
-  {
-    title: 'Calculator',
-    tag: 'HTML · CSS · JS',
-    description: 'Lightweight arithmetic calculator for basic operations and clean UI logic.',
-    liveUrl: 'https://ali-arshad-khan.github.io/Calculator/',
-    githubUrl: 'https://github.com/Ali-Arshad-Khan/Calculator'
-  },
-  {
-    title: 'Rock Paper Scissor',
-    tag: 'HTML · CSS · JS',
-    description: 'Classic browser game implementing clean game state logic and interactive UI feedback.',
-    liveUrl: 'https://ali-arshad-khan.github.io/Rock-Paper-Scissor-Game/',
-    githubUrl: 'https://github.com/Ali-Arshad-Khan/Rock-Paper-Scissor-Game',
-    spanFull: true
   }
 ];
