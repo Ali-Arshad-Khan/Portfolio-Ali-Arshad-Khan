@@ -246,10 +246,63 @@ function closeProjectSheet() {
   projectSheet.classList.remove('open');
   projectSheet.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  const sheetPanel = document.getElementById('sheetPanel');
+  if (sheetPanel) {
+    sheetPanel.style.transform = '';
+    sheetPanel.style.transition = '';
+  }
 }
 
 document.getElementById('closeSheet')?.addEventListener('click', closeProjectSheet);
 projectSheet?.addEventListener('click', e => { if (e.target === projectSheet) closeProjectSheet(); });
+
+// ---------- Mobile Swipe-Down to Close Project Sheet ----------
+const sheetPanelEl = document.getElementById('sheetPanel');
+if (sheetPanelEl) {
+  let touchStartY = 0;
+  let touchCurrentY = 0;
+  let isDragging = false;
+  let scrollableEl = null;
+
+  sheetPanelEl.addEventListener('touchstart', e => {
+    // Only enable on phone view (< 640px, matching Tailwind's sm breakpoint)
+    if (window.innerWidth >= 640) return;
+    scrollableEl = sheetPanelEl.querySelector('.overflow-y-auto');
+    if (scrollableEl && scrollableEl.scrollTop > 0) return;
+
+    touchStartY = e.touches[0].clientY;
+    touchCurrentY = touchStartY;
+    isDragging = true;
+    sheetPanelEl.style.transition = 'none';
+  }, { passive: true });
+
+  sheetPanelEl.addEventListener('touchmove', e => {
+    if (!isDragging || window.innerWidth >= 640) return;
+    touchCurrentY = e.touches[0].clientY;
+    const deltaY = touchCurrentY - touchStartY;
+
+    if (deltaY > 0) {
+      sheetPanelEl.style.transform = `translateY(${deltaY}px)`;
+    } else {
+      isDragging = false;
+      sheetPanelEl.style.transform = '';
+      sheetPanelEl.style.transition = '';
+    }
+  }, { passive: true });
+
+  sheetPanelEl.addEventListener('touchend', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    const deltaY = touchCurrentY - touchStartY;
+    sheetPanelEl.style.transition = '';
+
+    if (deltaY > 90) {
+      closeProjectSheet();
+    } else {
+      sheetPanelEl.style.transform = '';
+    }
+  });
+}
 
 // ---------- Spotlight Command Palette ----------
 const cmdPalette = document.getElementById('cmdPalette');
