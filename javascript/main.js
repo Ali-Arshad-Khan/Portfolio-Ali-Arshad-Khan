@@ -245,12 +245,18 @@ function openProjectSheet(p) {
 function closeProjectSheet() {
   projectSheet.classList.remove('open');
   projectSheet.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
   const sheetPanel = document.getElementById('sheetPanel');
   if (sheetPanel) {
     sheetPanel.style.transform = '';
     sheetPanel.style.transition = '';
   }
+  // Delay unlocking body scroll until the closing transition finishes
+  // so momentum from the swipe doesn't scroll the page underneath
+  setTimeout(() => {
+    if (!projectSheet.classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
+  }, 320);
 }
 
 document.getElementById('closeSheet')?.addEventListener('click', closeProjectSheet);
@@ -282,13 +288,15 @@ if (sheetPanelEl) {
     const deltaY = touchCurrentY - touchStartY;
 
     if (deltaY > 0) {
+      // Prevent browser pull-to-refresh / background scroll while dragging down
+      e.preventDefault();
       sheetPanelEl.style.transform = `translateY(${deltaY}px)`;
     } else {
       isDragging = false;
       sheetPanelEl.style.transform = '';
       sheetPanelEl.style.transition = '';
     }
-  }, { passive: true });
+  }, { passive: false });
 
   sheetPanelEl.addEventListener('touchend', () => {
     if (!isDragging) return;
